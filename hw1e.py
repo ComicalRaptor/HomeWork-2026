@@ -1,2 +1,2 @@
 data = input("which table file do you wish to open?")
-write open(data, "r")
+with open(data, "r") as table
