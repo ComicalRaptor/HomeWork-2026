@@ -1,9 +1,8 @@
 odd_numbers = []
 count = 1
 print("enter 5 odd numbers:\n")
-err = 0
 
-for n in range(0,5 + err):
+for n in range(0,5):
     while True:
         number = int(input(f"{count}:\t"))
         if number % 2 == 0:
