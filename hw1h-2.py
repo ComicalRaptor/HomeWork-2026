@@ -1,25 +1,13 @@
-filename = input("which table file do you wish to open?\n")
+filename = input("which table file do you wish to open?\n") + ".dat"
 
-def readtable(filename):
-    xs = []
-    ys = []
+def ReadTableComp(filename):
     with open(filename, "r") as table:
-        for line in table:
-            numbers = []
+        lines = table.readlines()[1:]
+        coords = [line.split() for line in lines if line.strip()]
 
-
-            for item in line.split():
-                try:
-                    numbers.append(float(item))
-                except ValueError:
-                    pass
-            if len(numbers) < 2:
-                continue
-
-            xs.append(float(numbers[0]))
-            ys.append(float(numbers[1]))
-
-        print("x values:", xs)
-        print("y values:", ys)
-
-readtable(filename)
+        xs = [num[0] for num in coords]
+        ys = [num[2] for num in coords]
+    print(f"x values: {xs}")
+    print(f"y values: {ys}")
+    
+ReadTableComp(filename)

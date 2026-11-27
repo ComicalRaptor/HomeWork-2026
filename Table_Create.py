@@ -1,4 +1,4 @@
-file_name = input("name of table file?\n")
+file_name = input("name of table file?\n") + ".dat"
 
 with open(file_name, "w") as f:
     max = int(input("how many table lines?\n"))

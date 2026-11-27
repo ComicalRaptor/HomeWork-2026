@@ -1,6 +1,6 @@
-filename = input("which table file do you wish to open?\n")
+filename = input("which table file do you wish to open?\n") + ".dat"
 
-def readtable(filename):
+def ReadTable(filename):
     xs = []
     ys = []
     with open(filename, "r") as table:
@@ -22,4 +22,4 @@ def readtable(filename):
         print("x values:", xs)
         print("y values:", ys)
 
-readtable(filename)
+ReadTable(filename)
