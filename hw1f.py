@@ -26,6 +26,7 @@ with open("odd_out.dat", "w") as o, open("odd_in.dat", "r") as i:
         sum = 0
         num = int(line) + 1
         for n in range(1, num, 2):
+            num = num - 1
             sum += num
         o.write(f"{count}:\t{num}, {sum}\n")
         count += 1
