@@ -26,9 +26,10 @@ with open("odd_out.dat", "w") as o, open("odd_in.dat", "r") as i:
         sum = 0
         num = int(line) + 1
         for n in range(1, num, 2):
-            num = num - 1
-            sum += num
+            sum += n
+        num = num - 1
         o.write(f"{count}:\t{num}, {sum}\n")
+        print(f"line {count} written..." )
         count += 1
 
 print("odd_out.dat created please check files")
