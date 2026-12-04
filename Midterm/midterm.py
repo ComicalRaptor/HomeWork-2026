@@ -24,6 +24,12 @@ for num in np.arange(1, P + h, h):
 def L(t):
     return L0 * eq.sin((2 * pi * t) / P)
 
+# This will allow for the graphing of the original function
+Ls = []
+for num in times:
+    t = num
+    Ls.append(L(t))
+
 # The First Derivative Methods
 F = []
 B = []
@@ -42,7 +48,15 @@ for num in times:
 # Seperate Graphs since when each line is on one graph only one line is visable since they differ minusculely
 # But in case the lines defer enough there is also the combined graph at end
 # Graphs should show up as files you can open
+# The Original Function
+plt.plot(times, Ls, color='purple')
+plt.xlabel('Time')
+plt.ylabel(' L\n___\nSolar L')
+plt.title('Luminosity Over Time')
+plt.grid(True)
+plt.savefig("LOT.png")
 # The Forward Derivative
+plt.figure()
 plt.plot(times, F)
 plt.xlabel('Time')
 plt.ylabel('ΔL')
@@ -50,20 +64,23 @@ plt.title('Forward')
 plt.grid(True)
 plt.savefig("forward.png")
 # The Backward Derivative
-plt.plot(times, B)
+plt.figure()
+plt.plot(times, B, color='orange')
 plt.xlabel('Time')
 plt.ylabel('ΔL')
 plt.title('Backward')
 plt.grid(True)
 plt.savefig("backward.png")
 # The Central Derivative
-plt.plot(times, C)
+plt.figure()
+plt.plot(times, C, color='green')
 plt.xlabel('Time')
 plt.ylabel('ΔL')
 plt.title('Central')
 plt.grid(True)
 plt.savefig("central.png")
 # And Finally, The Combined Graph
+plt.figure()
 plt.plot(times, F, label="Forward")
 plt.plot(times, B, label="Backward")
 plt.plot(times, C, label="Central")
