@@ -51,7 +51,7 @@ for num in times:
 # The Original Function
 plt.plot(times, Ls, color='purple')
 plt.xlabel('Time')
-plt.ylabel(' L\n___\nSolar L')
+plt.ylabel(' L / Solar L')
 plt.title('Luminosity Over Time')
 plt.grid(True)
 plt.savefig("LOT.png")
