@@ -1,38 +1,41 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
 
-# Methane van der Waals constants (bar·L^2/mol and L/mol)
-a = 2.253
-b = 0.04278
+# Methane's van der Waals constants
+a = 2.253 # bar·L^2/mol
+b = 0.04278 # L/mol
 
-# Gas constant in bar·L/(mol·K)
-R = 0.08314
+# Gas constant
+R = 0.08314 # bar·L/(mol·K)
 
 # Volume range
 v = np.linspace(1.5*b, 9*b, 600)
 
 # Temperature range: 40 isotherms from 162 to 210 K
-T_values = np.linspace(162, 210, 40)
+Temperatures = np.linspace(162, 210, 40)
 
-# Colormap
-cmap = plt.cm.viridis
-colors = cmap(np.linspace(0, 1, len(T_values)))
+# Create the figure and axis
+fig, ax = plt.subplots(figsize=(10, 7))
 
-plt.figure(figsize=(10, 7))
+# Normalize the temperature range for colormap
+norm = Normalize(vmin=min(Temperatures), vmax=max(Temperatures))
+cmap = plt.cm.hot
 
-for T, color in zip(T_values, colors):
+# Plotting the isotherms
+for T in Temperatures:
     P = (R*T)/(v - b) - a/(v**2)
-    plt.plot(v, P, color=color, linewidth=1)
+    ax.plot(v, P, color=cmap(norm(T)), label=f"T={T} K")
 
-plt.xlabel("Molar Volume v (L/mol)")
-plt.ylabel("Pressure P (bar)")
-plt.title("Methane Van der Waals Isotherms (162–210 K)")
-plt.grid(True)
-
-# Add colorbar to show temperature mapping
-sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(vmin=T_values.min(), vmax=T_values.max()))
+# Finishing touches on the graph
+ax.grid(True)
+sm = ScalarMappable(norm=norm, cmap=cmap)
 sm.set_array([])
-cbar = plt.colorbar(sm)
+cbar = plt.colorbar(sm, ax=ax)
 cbar.set_label("Temperature (K)")
+ax.set_xlabel("Volume (m³/mol)")
+ax.set_ylabel("Pressure (Pa)")
+ax.set_title("Methane Isotherms (van der Waals EOS)")
 
-plt.show()
+plt.savefig("MethaneIsotherms.png")
